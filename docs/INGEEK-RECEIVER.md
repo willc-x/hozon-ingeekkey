@@ -1,15 +1,21 @@
-# IngeekKeyReceiver 1.0.6 — 普通签名用的「哪吒钥匙」
+# IngeekKeyReceiver 1.0.7 — 普通签名用的「哪吒钥匙」
 
 ## 用途
 
-这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
+这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
 
 - 显示名称：哪吒钥匙
 - Bundle ID：`com.hozon.ingeekkey.receiver`
-- 版本：1.0.6 (build 7)
+- 版本：1.0.7 (build 8)
 - 可执行文件：`IngeekKeyReceiver`
-- 本地产物：`dist/哪吒钥匙-1.0.6.ipa`（7,712,806 字节）
-- SHA-256：`191cc88c1296d8ba77e24283f1b607d3cd2050ed086c7a7befe090bbc44081dd`
+- 本地产物：`releases/哪吒钥匙-1.0.7.ipa`（7,715,267 字节）
+- SHA-256：`7e1213f581e0a269542bb5c9e2cb33bf41b6c86250f836f05d3ca200ffe64a02`
+
+## 1.0.7 锁图标乐观更新
+
+- 点击中央门锁后先立即切换到目标图标（解锁为蓝色开锁，闭锁为黑色闭锁），图标略透明并显示橙色「…」徽标；等待车端上报 `doorLock` 等于目标状态后清除标记并确认。
+- 命令发送失败、SDK 指令失败或 5 秒内未收到车端确认时，回退到最近一次车辆上报状态；待确认期间忽略重复点击，断开连接时清除待确认状态。
+- 使用说明同步补充上述行为。其余功能与 1.0.6 相同（含浅色模式徽标修复、顶部常驻配对码、使用说明入口）。
 
 ## 1.0.6 圆形边框绘制修复
 
@@ -84,7 +90,7 @@
 
 ## 验证情况
 
-- 接收版 1.0.6 源码编译链接通过；`dist/哪吒钥匙-1.0.6.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制同时包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）及使用说明页（`GuideViewController`、`onGuide`、`receiverMode`），主界面标题为「蓝牙钥匙」；旧「复制配对码」文案已不存在。
+- 接收版 1.0.7 源码编译链接通过；`releases/哪吒钥匙-1.0.7.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制同时包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）与锁图标乐观更新逻辑（`beginLockTransitionToState:`、`isLockTransitionPending`、`cancelLockTransitionForState:`、`pendingLockTarget`、`lockTransitionGeneration`），主界面标题为「蓝牙钥匙」；旧「复制配对码」文案已不存在。
 - IPA 中没有 TA 文件、`profile.json` 或 `.ingeekkey` 备份；`IngeekDK.bundle` 中的配置与空白 keystore 属于 SDK 运行资源。
 - 主机侧对接收版 `IngeekKeyBackup` 做了往返测试：编码/解码一致，篡改后 SHA-256 校验拒绝。
 - 1.0.1 的配对码回调已在用户的普通签名真机上验证（截图显示系统弹窗消失后出现带码弹窗）。
