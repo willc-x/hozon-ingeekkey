@@ -17,11 +17,11 @@
 
 ## 界面截图
 
-以下为浅色模式、已连接车辆时的实机截图（解锁与闭锁状态）：
+以下为实机截图：浅色模式已连接（解锁状态）与深色模式（重连中，锁图标显示最近状态）：
 
 <p>
-  <img src="docs/screenshots/unlocked-light.webp" width="320" alt="已解锁状态（浅色模式）">
-  <img src="docs/screenshots/locked-light.webp" width="320" alt="已闭锁状态（浅色模式）">
+  <img src="docs/screenshots/unlocked-light.webp" width="320" alt="浅色模式：已连接，解锁状态">
+  <img src="docs/screenshots/locked-dark.png" width="320" alt="深色模式：重连中，锁图标为闭锁状态">
 </p>
 
 > 两个 IPA 都不含任何人的个人钥匙材料。`哪吒提取钥匙` 只适用于 TrollStore/越狱设备；`哪吒钥匙` 适用于普通证书签名设备，需要先导入备份。
