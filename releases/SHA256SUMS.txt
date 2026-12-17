@@ -1,0 +1,2 @@
+2996808fccd32a51fbd9f1d41f1deb05b0dfd3bf4a47213940bff6f81353abd1  releases/哪吒提取钥匙-1.4.6.ipa
+1f180cc6a74eca4154ae547d1668bf780438c29eef5ae2b9545c73506e3ee1bb  releases/哪吒钥匙-1.0.5.ipa

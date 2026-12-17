@@ -1,0 +1,2 @@
+iphone_backup_decrypt>=0.0.9
+pycryptodome>=3.20

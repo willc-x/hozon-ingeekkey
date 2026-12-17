@@ -1,0 +1,13 @@
+# 本地环境与 Python 缓存
+.venv/
+__pycache__/
+*.pyc
+
+# 个人钥匙材料：绝不能提交
+*.ingeekkey
+IngeekKeySecrets.h
+
+# 本地生成/构建目录
+build/
+dist/
+vendor/
