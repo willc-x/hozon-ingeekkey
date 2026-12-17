@@ -24,6 +24,8 @@
   <img src="https://cdn.jsdelivr.net/gh/willc-x/hozon-ingeekkey@main/docs/screenshots/locked-dark.png" width="320" alt="深色模式：重连中，锁图标为闭锁状态">
 </p>
 
+如果图片未显示，可直接打开：[浅色模式截图](https://cdn.jsdelivr.net/gh/willc-x/hozon-ingeekkey@main/docs/screenshots/unlocked-light.webp) · [深色模式截图](https://cdn.jsdelivr.net/gh/willc-x/hozon-ingeekkey@main/docs/screenshots/locked-dark.png)
+
 > 两个 IPA 都不含任何人的个人钥匙材料。`哪吒提取钥匙` 只适用于 TrollStore/越狱设备；`哪吒钥匙` 适用于普通证书签名设备，需要先导入备份。
 
 ## 快速开始
