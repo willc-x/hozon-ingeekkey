@@ -10,8 +10,10 @@
 
 | 版本 | 用途 | 获取方式 | 安装条件 |
 | --- | --- | --- | --- |
-| **哪吒提取钥匙** 1.4.6 build 18 | 在已激活原车钥匙的旧手机上，从原哪吒汽车 App 提取蓝牙钥匙并保存在本机；设置页可导出 `.ingeekkey` 给新手机，内置「使用说明」 | 已构建 IPA：[`releases/哪吒提取钥匙-1.4.6.ipa`](releases/哪吒提取钥匙-1.4.6.ipa)（[Release v1.4.6](https://github.com/willc-x/hozon-ingeekkey/releases/tag/v1.4.6)） | **仅 TrollStore / 越狱环境**。包含读取原 App 容器与 Keychain 的私有 entitlements，不能用普通 Apple 证书直接重签安装 |
-| **哪吒钥匙**（接收版）1.0.5 build 6 | 在新手机上导入 `.ingeekkey`，初始化并连接车辆；不扫描原 App、不需要原 App 仍在 | 已构建 IPA：[`releases/哪吒钥匙-1.0.5.ipa`](releases/哪吒钥匙-1.0.5.ipa)（[Release v1.0.5](https://github.com/willc-x/hozon-ingeekkey/releases/tag/v1.0.5)） | **普通 Apple 证书签名**安装；无 TrollStore/越狱也可用。ad-hoc IPA 不能直接安装，需自行重签 |
+| **哪吒提取钥匙** 1.4.7 build 19 | 在已激活原车钥匙的旧手机上，从原哪吒汽车 App 提取蓝牙钥匙并保存在本机；设置页可导出 `.ingeekkey` 给新手机，内置「使用说明」 | 已构建 IPA：[`releases/哪吒提取钥匙-1.4.7.ipa`](releases/哪吒提取钥匙-1.4.7.ipa)（[Release v1.4.7](https://github.com/willc-x/hozon-ingeekkey/releases/tag/v1.4.7)） | **仅 TrollStore / 越狱环境**。包含读取原 App 容器与 Keychain 的私有 entitlements，不能用普通 Apple 证书直接重签安装 |
+| **哪吒钥匙**（接收版）1.0.6 build 7 | 在新手机上导入 `.ingeekkey`，初始化并连接车辆；不扫描原 App、不需要原 App 仍在 | 已构建 IPA：[`releases/哪吒钥匙-1.0.6.ipa`](releases/哪吒钥匙-1.0.6.ipa)（[Release v1.0.6](https://github.com/willc-x/hozon-ingeekkey/releases/tag/v1.0.6)） | **普通 Apple 证书签名**安装；无 TrollStore/越狱也可用。ad-hoc IPA 不能直接安装，需自行重签 |
+
+> **1.4.7 / 1.0.6 更新**：修复浅色模式下所有圆形图标右上角徽标（小问号、蓝点、绿点等）被图标白色描边遮挡的问题；边框改画在图标内容下方，不影响深色模式、点击反馈或配对码显示。
 
 > 两个 IPA 都不含任何人的个人钥匙材料。`哪吒提取钥匙` 只适用于 TrollStore/越狱设备；`哪吒钥匙` 适用于普通证书签名设备，需要先导入备份。
 
@@ -19,7 +21,7 @@
 
 ### 1. 在旧 iPhone 上用「哪吒提取钥匙」导出 `.ingeekkey`
 
-1. 在已安装原哪吒汽车 App、且原 App 内的蓝牙钥匙已激活并能在本机使用的旧 iPhone 上，通过 TrollStore/越狱环境安装 `releases/哪吒提取钥匙-1.4.6.ipa`。
+1. 在已安装原哪吒汽车 App、且原 App 内的蓝牙钥匙已激活并能在本机使用的旧 iPhone 上，通过 TrollStore/越狱环境安装 `releases/哪吒提取钥匙-1.4.7.ipa`。
 2. 打开「哪吒提取钥匙」，允许蓝牙与定位权限。首次启动会从原哪吒汽车 App 读取钥匙配置、`Documents/ta` 三件套与 Keychain 项，保存到本 App 自己的存储；之后优先使用本机保存的配置。
 3. 连接成功后，点右上角齿轮 →「设置」→「导出钥匙」，保存生成的 `IngeekKey-<VIN>-<时间>.ingeekkey`。设置页中的「使用说明」提供提取、配对、导出与日常使用说明。
 4. 把备份文件通过 AirDrop、数据线或「文件」传到新 iPhone；`.ingeekkey` 含密钥，导入完成后可删除。
@@ -47,7 +49,7 @@ python tools/extract_ingeekkey.py \
 
 ### 3. 在新 iPhone 安装「哪吒钥匙」并导入
 
-1. 用你自己的普通 Apple 证书与 provisioning profile 重签 `releases/哪吒钥匙-1.0.5.ipa`（Sideloadly、AltStore/SideStore、Xcode 或你的签名工具均可；**不要**套用旧 TrollStore 私有 entitlements）。Bundle ID 为 `com.hozon.ingeekkey.receiver`。
+1. 用你自己的普通 Apple 证书与 provisioning profile 重签 `releases/哪吒钥匙-1.0.6.ipa`（Sideloadly、AltStore/SideStore、Xcode 或你的签名工具均可；**不要**套用旧 TrollStore 私有 entitlements）。Bundle ID 为 `com.hozon.ingeekkey.receiver`。
 2. 安装后首次打开，允许蓝牙与定位权限。
 3. 点右上角齿轮 →「设置」→「导入钥匙」，选择上一步的 `.ingeekkey` 文件。设置页中的「使用说明」提供基本操作、配对步骤与项目主页。
 4. App 导入后自动初始化并连接车辆；若系统弹出蓝牙配对请求，读取 App 顶部蓝色大字 **「蓝牙配对码：XXXXXX」** 手动输入并配对（旧版 1.0.2 起已真机验证）。
@@ -60,8 +62,8 @@ python tools/extract_ingeekkey.py \
 - `tools/extract_ingeekkey.py`：从 iPhone 加密本地备份读取 `com.hozon.sales.app` 的偏好设置、`Documents/ta` 三件套与 `keychain-backup.plist`，解密并输出 `.ingeekkey`。纯 Python，支持 macOS / Windows / Linux；只读本地备份，不联网。
 - `tools/requirements.txt`：Python 依赖（`iphone_backup_decrypt`、`pycryptodome`）。
 - `tests/test_extract_ingeekkey.py`：离线单元测试（DER 解析、Apple 空 IV AES-GCM、Keychain 解密、备份校验、未加密备份拒绝等），不含真实数据。
-- `releases/哪吒提取钥匙-1.4.6.ipa`：旧手机提取版 IPA（不含个人钥匙材料；仅 TrollStore/越狱）。
-- `releases/哪吒钥匙-1.0.5.ipa`：新手机接收版 IPA（不含个人钥匙材料；普通证书签名专用）。
+- `releases/哪吒提取钥匙-1.4.7.ipa`：旧手机提取版 IPA（不含个人钥匙材料；仅 TrollStore/越狱）。
+- `releases/哪吒钥匙-1.0.6.ipa`：新手机接收版 IPA（不含个人钥匙材料；普通证书签名专用）。
 - `docs/`：备份提取教程与接收版使用说明。
 
 ## 安全与边界
@@ -70,7 +72,7 @@ python tools/extract_ingeekkey.py \
 - 本工具不绕过账号或车辆授权：它只提取**你自己已激活、已存在于你设备上的钥匙数据**，不能给无权限账号新增钥匙。首次开通、分享授权、配对码等仍遵循原厂流程。
 - 跨设备后，新手机仍需与车端完成一次蓝牙配对；配对码来自本次 SDK 回调，App 顶部会常驻显示。
 - 接收版只使用普通证书对应的 App ID/Keychain 默认访问组，不需要也不应该注入原团队私有权限。
-- **验证边界**：接收版 IPA 已做本机签名/结构/版本/无个人数据校验，其中顶部配对码显示已在 1.0.2 真机验证，1.0.5 新增设置页「使用说明」入口；提取版 1.4.6 新增设置页「使用说明」入口，已完成本机编译与 IPA 结构校验，尚未重新做真机回归，其蓝牙连接与顶部配对码逻辑沿用上一版已验证的代码；备份提取脚本已通过离线合成数据单元测试与 Foundation 解码兼容性校验，但**未在真实加密 iPhone 备份上端到端验证**（本仓库开发环境没有可用的真实备份样本）。不同 iOS 版本/原 App 更新可能导致备份结构或 Keychain 保护类变化；遇到失败请保留原始错误并谨慎处理，不要公开包含个人数据的备份。
+- **验证边界**：接收版 IPA 已做本机签名/结构/版本/无个人数据校验，其中顶部配对码显示已在 1.0.2 真机验证，1.0.5 新增设置页「使用说明」入口；1.4.7 与 1.0.6 修复了浅色模式下圆形图标右上角小问号/状态点被白色描边压住的问题（边框改为位于内容下方的独立 CAShapeLayer），并已通过本机编译与 IPA 结构校验，尚未重新做真机回归，其蓝牙连接与顶部配对码逻辑沿用上一版已验证的代码；备份提取脚本已通过离线合成数据单元测试与 Foundation 解码兼容性校验，但**未在真实加密 iPhone 备份上端到端验证**（本仓库开发环境没有可用的真实备份样本）。不同 iOS 版本/原 App 更新可能导致备份结构或 Keychain 保护类变化；遇到失败请保留原始错误并谨慎处理，不要公开包含个人数据的备份。
 - 本项目与哪吒汽车官方无关，不保证任何车型/系统版本可用；请仅在合法授权范围内对自己的车辆使用。
 
 ## License
