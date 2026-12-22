@@ -1,15 +1,22 @@
-# IngeekKeyReceiver 1.0.7 — 普通签名用的「哪吒钥匙」
+# IngeekKeyReceiver 1.0.8 — 普通签名用的「哪吒钥匙」
 
 ## 用途
 
-这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
+这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
 
 - 显示名称：哪吒钥匙
 - Bundle ID：`com.hozon.ingeekkey.receiver`
-- 版本：1.0.7 (build 8)
+- 版本：1.0.8 (build 9)
 - 可执行文件：`IngeekKeyReceiver`
-- 本地产物：`releases/哪吒钥匙-1.0.7.ipa`（7,715,267 字节）
-- SHA-256：`7e1213f581e0a269542bb5c9e2cb33bf41b6c86250f836f05d3ca200ffe64a02`
+- 本地产物：`releases/哪吒钥匙-1.0.8.ipa`（7,718,878 字节）
+- SHA-256：`836f826a1ce402463998d3b4ab923228351f0ac2864e32016295902754249921`
+
+## 1.0.8 蓝牙断连自愈
+
+- 修复 BLE 链路实际断开但 SDK 未回调时，界面仍停在「已连接」、再点连接也没有反应的问题。
+- 应用每 2 秒探测一次真实 BLE 链路状态（同时检查车辆连接状态与 BLE 适配器连接状态）；连续两次确认已断开，或应用回到前台时发现已断开，会立即清除旧的已连接状态、刷新界面为未连接、清理 SDK 旧连接，并在 1.5 秒后自动重连。
+- 重连中若探测到 SDK 已连接，会恢复为已连接；回到前台时若仍在等待连接且距上次尝试已超过 3 秒，会立即重试一次。
+- 其余功能与 1.0.7 相同（含锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。
 
 ## 1.0.7 锁图标乐观更新
 
@@ -90,7 +97,7 @@
 
 ## 验证情况
 
-- 接收版 1.0.7 源码编译链接通过；`releases/哪吒钥匙-1.0.7.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制同时包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）与锁图标乐观更新逻辑（`beginLockTransitionToState:`、`isLockTransitionPending`、`cancelLockTransitionForState:`、`pendingLockTarget`、`lockTransitionGeneration`），主界面标题为「蓝牙钥匙」；旧「复制配对码」文案已不存在。
+- 接收版 1.0.8 源码编译链接通过；`releases/哪吒钥匙-1.0.8.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑与新增连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。
 - IPA 中没有 TA 文件、`profile.json` 或 `.ingeekkey` 备份；`IngeekDK.bundle` 中的配置与空白 keystore 属于 SDK 运行资源。
 - 主机侧对接收版 `IngeekKeyBackup` 做了往返测试：编码/解码一致，篡改后 SHA-256 校验拒绝。
 - 1.0.1 的配对码回调已在用户的普通签名真机上验证（截图显示系统弹窗消失后出现带码弹窗）。
