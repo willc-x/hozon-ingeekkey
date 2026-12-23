@@ -126,7 +126,7 @@ printf '%s\n' "$BACKUP_PASSWORD" | python tools/extract_ingeekkey.py --password-
 ## 4. 传到新 iPhone 并在接收版导入
 
 1. 将 `.ingeekkey` 通过 AirDrop、iCloud Drive/「文件」App、数据线等方式传到新 iPhone。**避免通过公共聊天/邮件/第三方网盘传输。**
-2. 用普通 Apple 证书签名并安装 `releases/哪吒钥匙-1.0.8.ipa`（详见 [接收版说明](INGEEK-RECEIVER.md)）。
+2. 用普通 Apple 证书签名并安装 `releases/哪吒钥匙-1.0.9.ipa`（详见 [接收版说明](INGEEK-RECEIVER.md)）。
 3. 打开「哪吒钥匙」→ 右上角齿轮 →「设置」→「导入钥匙」，在文件选择器选中 `.ingeekkey`。
 4. 导入成功后 App 会保存到本机 `Documents/IngeekKey/` 与自身 Keychain，并自动初始化连接车辆。
 5. 若系统弹出「蓝牙配对请求」，读取 App 顶部蓝色大字 **「蓝牙配对码：XXXXXX」**，输入后点系统「配对」。

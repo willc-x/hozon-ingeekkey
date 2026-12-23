@@ -1,15 +1,21 @@
-# IngeekKeyReceiver 1.0.8 — 普通签名用的「哪吒钥匙」
+# IngeekKeyReceiver 1.0.9 — 普通签名用的「哪吒钥匙」
 
 ## 用途
 
-这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
+这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
 
 - 显示名称：哪吒钥匙
 - Bundle ID：`com.hozon.ingeekkey.receiver`
-- 版本：1.0.8 (build 9)
+- 版本：1.0.9 (build 10)
 - 可执行文件：`IngeekKeyReceiver`
-- 本地产物：`releases/哪吒钥匙-1.0.8.ipa`（7,718,878 字节）
-- SHA-256：`836f826a1ce402463998d3b4ab923228351f0ac2864e32016295902754249921`
+- 本地产物：`releases/哪吒钥匙-1.0.9.ipa`（7,719,069 字节）
+- SHA-256：`8d3927e2061ac04b1e46a09982f89a0b03d5a36b5d435e7c48b3fae314b9413f`
+
+## 1.0.9 顶部状态行图标优化
+
+- 主界面「蓝牙钥匙」下方去掉钥匙图标，只保留蓝牙图标与连接状态文字。
+- 蓝牙图标由 14×14 调整为 16×16，视觉高度与 14pt 状态文字一致；图标描边由 3/64 加粗为 6/64，并保持圆角端点与圆角连接，观感更粗、更圆润；颜色仍固定为品牌蓝。
+- 其余功能与 1.0.8 相同（含蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。
 
 ## 1.0.8 蓝牙断连自愈
 
@@ -97,7 +103,7 @@
 
 ## 验证情况
 
-- 接收版 1.0.8 源码编译链接通过；`releases/哪吒钥匙-1.0.8.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑与新增连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。
+- 接收版 1.0.9 源码编译链接通过；`releases/哪吒钥匙-1.0.9.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，包内 `Artwork/bluetooth.png` 的 SHA-256 为 `c7c67e8ac1da2eb52749bd5972dbf2f3d4f73738698974fc08223c0e811f8f8c`。
 - IPA 中没有 TA 文件、`profile.json` 或 `.ingeekkey` 备份；`IngeekDK.bundle` 中的配置与空白 keystore 属于 SDK 运行资源。
 - 主机侧对接收版 `IngeekKeyBackup` 做了往返测试：编码/解码一致，篡改后 SHA-256 校验拒绝。
 - 1.0.1 的配对码回调已在用户的普通签名真机上验证（截图显示系统弹窗消失后出现带码弹窗）。
