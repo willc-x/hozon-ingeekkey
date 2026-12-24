@@ -1,25 +1,31 @@
-# IngeekKeyReceiver 1.0.10 — 普通签名用的「哪吒钥匙」
+# IngeekKeyReceiver 1.0.11 — 普通签名用的「哪吒钥匙」
 
 ## 用途
 
-这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10 / 1.4.11）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
+这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10 / 1.4.11 / 1.4.12）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
 
 - 显示名称：哪吒钥匙
 - Bundle ID：`com.hozon.ingeekkey.receiver`
-- 版本：1.0.10 (build 11)
+- 版本：1.0.11 (build 12)
 - 可执行文件：`IngeekKeyReceiver`
-- 本地产物：`releases/哪吒钥匙-1.0.10.ipa`（7,718,715 字节）
-- SHA-256：`ca53fad78e0385013213abc9fe17a22010be8d5a94bc78f4a990f720690ffff5`
+- 本地产物：`releases/哪吒钥匙-1.0.11.ipa`（7,721,497 字节）
+- SHA-256：`46e7a62f00a99911349d7b0df883458102ec19e0bff47ed1a39609d5bbab95d1`
 
-## 1.0.10 蓝牙图标描边恢复标准粗细
+## 1.0.11 顶部与底部蓝牙图标拆分
 
-- 蓝牙图标描边由 6/64 恢复为与其他图标一致的 3/64，保留 16×16 尺寸、圆角端点/连接与品牌蓝配色。
+- 修复 1.0.10 顶部状态行的蓝牙图标变细的问题：之前顶部与右下角按钮共用同一张 `Artwork/bluetooth.png`，将按钮描边改为 3/64 时顶部也随之变细。
+- 顶部状态行改用独立资源 `Artwork/bluetooth_header.png`（6/64 描边，16×16pt 显示，圆角端点/连接，与 14pt 状态文字笔画协调）；右下角蓝牙按钮继续使用 `Artwork/bluetooth.png`（3/64 标准描边，与其他操作图标一致）。
+- 其余功能与 1.0.10 相同（含蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。
+
+## 1.0.10 共享蓝牙图标描边恢复标准粗细（历史）
+
+- 当时共享的蓝牙图标描边由 6/64 恢复为与其他图标一致的 3/64，保留 16×16 尺寸、圆角端点/连接与品牌蓝配色；该共享素材同时用于顶部状态行，导致顶部图标也变细，已在 1.0.11 拆分修复。
 - 其余功能与 1.0.9 相同（含蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。
 
 ## 1.0.9 顶部状态行图标优化（历史）
 
 - 主界面「蓝牙钥匙」下方去掉钥匙图标，只保留蓝牙图标与连接状态文字。
-- 蓝牙图标由 14×14 调整为 16×16，视觉高度与 14pt 状态文字一致；颜色仍固定为品牌蓝。1.0.9 曾将描边加粗为 6/64，1.0.10 已恢复为与其他图标一致的标准 3/64。
+- 蓝牙图标由 14×14 调整为 16×16，视觉高度与 14pt 状态文字一致；颜色仍固定为品牌蓝。1.0.9 曾将共享素材加粗为 6/64，1.0.10 将其改回 3/64（顶部也随之变细）；1.0.11 已拆分为顶部 6/64 与底部 3/64 两张资源。
 - 其余功能与 1.0.8 相同（含蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。
 
 ## 1.0.8 蓝牙断连自愈
@@ -108,7 +114,7 @@
 
 ## 验证情况
 
-- 接收版 1.0.10 源码编译链接通过；`releases/哪吒钥匙-1.0.10.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，包内 `Artwork/bluetooth.png` 使用与其他图标一致的 3/64 标准描边，SHA-256 为 `335c2339913c77c811743ab218b25fde0d8159eb82ed1a6bb31e5e817dbc0c4d`。
+- 接收版 1.0.11 源码编译链接通过；`releases/哪吒钥匙-1.0.11.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，顶部状态行加载 `Artwork/bluetooth_header.png`（6/64 描边，SHA-256 `c7c67e8ac1da2eb52749bd5972dbf2f3d4f73738698974fc08223c0e811f8f8c`），右下角按钮加载 `Artwork/bluetooth.png`（3/64 标准描边，SHA-256 `335c2339913c77c811743ab218b25fde0d8159eb82ed1a6bb31e5e817dbc0c4d`），两张资源在包内均已确认存在。
 - IPA 中没有 TA 文件、`profile.json` 或 `.ingeekkey` 备份；`IngeekDK.bundle` 中的配置与空白 keystore 属于 SDK 运行资源。
 - 主机侧对接收版 `IngeekKeyBackup` 做了往返测试：编码/解码一致，篡改后 SHA-256 校验拒绝。
 - 1.0.1 的配对码回调已在用户的普通签名真机上验证（截图显示系统弹窗消失后出现带码弹窗）。
