@@ -1,15 +1,22 @@
-# IngeekKeyReceiver 1.0.11 — 普通签名用的「哪吒钥匙」
+# IngeekKeyReceiver 1.0.12 — 普通签名用的「哪吒钥匙」
 
 ## 用途
 
-这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10 / 1.4.11 / 1.4.12）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
+这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10 / 1.4.11 / 1.4.12 / 1.4.13）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
 
 - 显示名称：哪吒钥匙
 - Bundle ID：`com.hozon.ingeekkey.receiver`
-- 版本：1.0.11 (build 12)
+- 版本：1.0.12 (build 13)
 - 可执行文件：`IngeekKeyReceiver`
-- 本地产物：`releases/哪吒钥匙-1.0.11.ipa`（7,721,497 字节）
-- SHA-256：`46e7a62f00a99911349d7b0df883458102ec19e0bff47ed1a39609d5bbab95d1`
+- 本地产物：`releases/哪吒钥匙-1.0.12.ipa`（7,722,297 字节）
+- SHA-256：`993bebf254ddd36fff5b1b763831427343f56ca117c308a6141bfe4474cc7c46`
+
+## 1.0.12 尾门按钮开启后备箱
+
+- 车尾中央的尾门圆钮由只读状态改为可点击按钮：已连接且车辆未上报尾门开启时，点按发送开启后备箱指令（`command=3`、`tag=9`、`timeout=10.0s`，参数来自原 App `IngeekDK.bundle/ingeek_config` 中 EP12 的「电动尾门控制-开启」）。
+- 点击后尾门圆钮立即显示橙色「…」等待车端确认；车端上报 `trunk` 为开启后清除标记并确认。命令发送失败、SDK 指令失败、12 秒超时未确认或断开连接时，恢复为车辆上报状态；待确认期间忽略重复点击；车辆已上报开启时不再重复发送开启指令。
+- 四扇车门圆钮仍为只读状态；未连接时尾门圆钮禁用。使用说明同步补充「点按尾门圆钮可开启后备箱」。
+- 其余功能与 1.0.11 相同（含蓝牙图标资源拆分、蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。尾门开启已在 1.0.12 上真机验证可单独开启（2026-12-26）。
 
 ## 1.0.11 顶部与底部蓝牙图标拆分
 
@@ -114,7 +121,8 @@
 
 ## 验证情况
 
-- 接收版 1.0.11 源码编译链接通过；`releases/哪吒钥匙-1.0.11.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，顶部状态行加载 `Artwork/bluetooth_header.png`（6/64 描边，SHA-256 `c7c67e8ac1da2eb52749bd5972dbf2f3d4f73738698974fc08223c0e811f8f8c`），右下角按钮加载 `Artwork/bluetooth.png`（3/64 标准描边，SHA-256 `335c2339913c77c811743ab218b25fde0d8159eb82ed1a6bb31e5e817dbc0c4d`），两张资源在包内均已确认存在。
+- 尾门开启 `command=3/tag=9/timeout=10` 来自原 SDK 配置；1.0.12 已于 2026-12-26 真机验证可单独开启尾门，提取版 1.4.13 复用同一实现。
+- 接收版 1.0.12 源码编译链接通过；`releases/哪吒钥匙-1.0.12.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑、尾门开启逻辑（`sendTrunkOpen`、`vehicleViewDidTapTrunkControl:`、`beginTrunkTransitionWithTimeout:`）与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），主界面标题为「蓝牙钥匙」。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，顶部状态行加载 `Artwork/bluetooth_header.png`（6/64 描边，SHA-256 `c7c67e8ac1da2eb52749bd5972dbf2f3d4f73738698974fc08223c0e811f8f8c`），右下角按钮加载 `Artwork/bluetooth.png`（3/64 标准描边，SHA-256 `335c2339913c77c811743ab218b25fde0d8159eb82ed1a6bb31e5e817dbc0c4d`），两张资源在包内均已确认存在。
 - IPA 中没有 TA 文件、`profile.json` 或 `.ingeekkey` 备份；`IngeekDK.bundle` 中的配置与空白 keystore 属于 SDK 运行资源。
 - 主机侧对接收版 `IngeekKeyBackup` 做了往返测试：编码/解码一致，篡改后 SHA-256 校验拒绝。
 - 1.0.1 的配对码回调已在用户的普通签名真机上验证（截图显示系统弹窗消失后出现带码弹窗）。
