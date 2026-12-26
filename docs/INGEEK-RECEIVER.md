@@ -1,17 +1,23 @@
-# IngeekKeyReceiver 1.0.13 — 普通签名用的「哪吒钥匙」
+# IngeekKeyReceiver 1.0.14 — 普通签名用的「哪吒钥匙」
 
 ## 用途
 
-这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10 / 1.4.11 / 1.4.12 / 1.4.13 / 1.4.14）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
+这个版本只做两件事：**导入另一台设备上「哪吒提取钥匙 1.4.1 及以上（1.4.2 / 1.4.3 / 1.4.4 / 1.4.5 / 1.4.6 / 1.4.7 / 1.4.8 / 1.4.9 / 1.4.10 / 1.4.11 / 1.4.12 / 1.4.13 / 1.4.14 / 1.4.15）」导出的 `.ingeekkey` 备份，然后在本机使用其中的钥匙连接车辆**。适合用普通 Apple 证书签名安装的新手机，不需要越狱/TrollStore，也不要求新手机上存在原哪吒汽车 App。
 
 - 显示名称：哪吒钥匙
 - Bundle ID：`com.hozon.ingeekkey.receiver`
-- 版本：1.0.13 (build 14)
+- 版本：1.0.14 (build 15)
 - 可执行文件：`IngeekKeyReceiver`
-- 本地产物：`releases/哪吒钥匙-1.0.13.ipa`（7,722,865 字节）
-- SHA-256：`3d54ea6cadfd030382322804cef687b8422534898d8aae90ea67f40b68cd3dd1`
+- 本地产物：`releases/哪吒钥匙-1.0.14.ipa`（7,722,962 字节）
+- SHA-256：`7d2cd7adf3451354b51721d5c71d698b26d5d5d4e22b8fe5619191bc7dc7b44a`
 
-## 1.0.13 车辆状态就绪门控
+## 1.0.14 连接速度优化
+
+- 为缩短打开 App 后连接车辆的等待时间：`viewDidLoad` 立即调用 `[[IngeekKeyManager shared] start]`（原延迟 0.15 秒）；SDK 初始化成功后 0.05 秒即调用 `connectVehicle`（原 0.6 秒）；`attemptConnect` 直接调用 `connectVehicleWithProperty:`，移除原先 0.15 秒主队列延迟；扫描未连接自动重试由 15 秒缩短为 8 秒。
+- 连接看门狗周期由 2 秒缩短为 1 秒，同时保留「连续两次 Down」判定；失联后重连等待 1.5 秒→0.5 秒，连接失败重试 5 秒→1.5 秒，SDK 断开回调后的重连等待 2 秒→0.8 秒，前台恢复强制重试最小间隔 3 秒→1 秒。
+- 车辆状态就绪门控、蓝牙断连自愈、锁/尾门乐观更新、尾门开启、图标与使用说明均保持不变。仅调整 App 侧时序，不修改 SDK 内部扫描或认证逻辑；已通过编译、ad-hoc 签名、Info/符号校验，尚未真机回归，请重点观察快速重试下连接是否稳定。
+
+## 1.0.13 车辆状态就绪门控（历史）
 
 - 修复 1.0.12 打开后顶部先显示「已连接」、车辆图标仍为问号数秒才正常的问题：BLE 链路刚连通（`didConnectToVehicle` 或看门狗对账发现链路 Up）但尚未收到车辆状态上报时，管理器新增的 `vehicleStatusReady` 仍为 NO，顶部状态改为「正在获取车辆状态…」（蓝色脉冲）。
 - 收到首个非空 `didReceiveVehicleInfo:` 车辆状态上报后置 `vehicleStatusReady=YES`，顶部立即切换为「已连接」（绿色），同时车辆图标显示真实状态。命令反馈 1.8 秒后的状态回退同样遵守该门控；重新连接、取消、断开、连接失效、连接失败与导入备份时重置为 NO。
@@ -22,7 +28,7 @@
 - 车尾中央的尾门圆钮由只读状态改为可点击按钮：已连接且车辆未上报尾门开启时，点按发送开启后备箱指令（`command=3`、`tag=9`、`timeout=10.0s`，参数来自原 App `IngeekDK.bundle/ingeek_config` 中 EP12 的「电动尾门控制-开启」）。
 - 点击后尾门圆钮立即显示橙色「…」等待车端确认；车端上报 `trunk` 为开启后清除标记并确认。命令发送失败、SDK 指令失败、12 秒超时未确认或断开连接时，恢复为车辆上报状态；待确认期间忽略重复点击；车辆已上报开启时不再重复发送开启指令。
 - 四扇车门圆钮仍为只读状态；未连接时尾门圆钮禁用。使用说明同步补充「点按尾门圆钮可开启后备箱」。
-- 其余功能与 1.0.11 相同（含蓝牙图标资源拆分、蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。该功能已在接收版 1.0.12 上真机验证可单独开启尾门（2026-12-26），提取版 1.4.14 复用同一实现。
+- 其余功能与 1.0.11 相同（含蓝牙图标资源拆分、蓝牙断连自愈、锁图标乐观更新、浅色徽标修复、顶部常驻配对码与使用说明入口）。该功能已在接收版 1.0.12 上真机验证可单独开启尾门（2026-12-26），提取版 1.4.15 沿用同一实现。
 
 ## 1.0.11 顶部与底部蓝牙图标拆分
 
@@ -127,8 +133,8 @@
 
 ## 验证情况
 
-- 尾门开启 `command=3/tag=9/timeout=10` 来自原 SDK 配置；接收版 1.0.12 已于 2026-12-26 真机验证可单独开启尾门，提取版 1.4.14 复用同一实现。
-- 接收版 1.0.13 源码编译链接通过；`releases/哪吒钥匙-1.0.13.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑、尾门开启逻辑（`sendTrunkOpen`、`vehicleViewDidTapTrunkControl:`、`beginTrunkTransitionWithTimeout:`）与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），以及车辆状态就绪门控（`vehicleStatusReady`、状态文案「正在获取车辆状态…」/「车辆链路已连接，正在获取车辆状态…」/「已收到车辆状态，界面切换为已连接」），主界面标题为「蓝牙钥匙」。1.0.13 尚未重新真机回归。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，顶部状态行加载 `Artwork/bluetooth_header.png`（6/64 描边，SHA-256 `c7c67e8ac1da2eb52749bd5972dbf2f3d4f73738698974fc08223c0e811f8f8c`），右下角按钮加载 `Artwork/bluetooth.png`（3/64 标准描边，SHA-256 `335c2339913c77c811743ab218b25fde0d8159eb82ed1a6bb31e5e817dbc0c4d`），两张资源在包内均已确认存在。
+- 尾门开启 `command=3/tag=9/timeout=10` 来自原 SDK 配置；接收版 1.0.12 已于 2026-12-26 真机验证可单独开启尾门，提取版 1.4.15 沿用同一实现。
+- 接收版 1.0.14 源码编译链接通过；`releases/哪吒钥匙-1.0.14.ipa` 解包后 `codesign --verify --deep --strict` 通过，Info.plist 字段与上述一致；二进制包含 `didReceivePairCode:code:`、`didReceivePairCode:vin:pairCode:`、顶部配对码显示逻辑（`activePairCode`、`renderPairingCodeInHeader`）、使用说明页（`GuideViewController`、`onGuide`、`receiverMode`）、锁图标乐观更新逻辑、尾门开启逻辑（`sendTrunkOpen`、`vehicleViewDidTapTrunkControl:`、`beginTrunkTransitionWithTimeout:`）与连接看门狗（`startConnectionWatchdog`、`connectionWatchdogTick`、`reconcileConnectionStateForce:`、`handleConnectionLostWithReason:`），以及车辆状态就绪门控（`vehicleStatusReady`、状态文案「正在获取车辆状态…」/「车辆链路已连接，正在获取车辆状态…」/「已收到车辆状态，界面切换为已连接」），主界面标题为「蓝牙钥匙」。1.0.14 尚未重新真机回归（新增的连接速度优化需重点确认快速重试下连接是否稳定）。顶部状态行已移除 `keyIconView`，保留 16×16 的 `bluetoothIconView`，顶部状态行加载 `Artwork/bluetooth_header.png`（6/64 描边，SHA-256 `c7c67e8ac1da2eb52749bd5972dbf2f3d4f73738698974fc08223c0e811f8f8c`），右下角按钮加载 `Artwork/bluetooth.png`（3/64 标准描边，SHA-256 `335c2339913c77c811743ab218b25fde0d8159eb82ed1a6bb31e5e817dbc0c4d`），两张资源在包内均已确认存在。
 - IPA 中没有 TA 文件、`profile.json` 或 `.ingeekkey` 备份；`IngeekDK.bundle` 中的配置与空白 keystore 属于 SDK 运行资源。
 - 主机侧对接收版 `IngeekKeyBackup` 做了往返测试：编码/解码一致，篡改后 SHA-256 校验拒绝。
 - 1.0.1 的配对码回调已在用户的普通签名真机上验证（截图显示系统弹窗消失后出现带码弹窗）。
